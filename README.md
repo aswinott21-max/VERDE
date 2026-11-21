@@ -1,29 +1,32 @@
 # VERDÉ
-
-**Plant, Pot and Gardening Tools E-Commerce Website**
+### Plant, Pot and Gardening Tools E-Commerce Website
 
 VERDÉ is an e-commerce web application developed for selling plants, pots, and gardening equipment online. The project provides separate customer and administrator features for browsing products, managing carts and wishlists, placing orders, and managing the store.
+
+## Live Demo
+
+**Website:** https://aswino.online
 
 ## Features
 
 ### Customer Features
-
 - User registration and login
 - OAuth login
 - Product listing with search, sorting, filtering, and pagination
-- Product details with pricing, offers, stock informations, ratings, and reviews
+- Product details with pricing, offers, stock information, ratings, and reviews
 - Related product recommendations
 - Wishlist management
 - Shopping cart management
 - Stock and maximum purchase quantity validation
 - Checkout and order placement
-- Order history and invoice
+- Order history and invoice generation
 - Return and refund management
 - Wallet functionality
 - Coupon support
+- Referral program
+- Chatbot assistance
 
 ### Administrator Features
-
 - Admin authentication
 - Product management
 - Category management
@@ -31,52 +34,76 @@ VERDÉ is an e-commerce web application developed for selling plants, pots, and 
 - Order management
 - User management
 - Coupon management
+- Referral management
 - Sales and revenue reports
 - Best-selling category information
-- Banner management
-- Referral management
 - Settings management
 
 ## Technologies Used
 
-- **Python**
-- **Django**
-- **PostgreSQL**
-- **HTML**
-- **CSS**
-- **JavaScript**
-- **Razorpay**
-- **Git & GitHub**
+- Python
+- Django
+- PostgreSQL
+- HTML
+- CSS
+- JavaScript
+- Razorpay
+- Git and GitHub
+- Nginx
+- Gunicorn
+- AWS EC2
 
 ## Project Structure
 
 The project is organized into separate Django applications based on their responsibilities:
 
+```text
 VERDE/
 ├── adminpanel/
+├── admin_settings/
 ├── cart/
 ├── catalog/
+├── chatbot/
+├── checkout/
 ├── config/
+├── coupons/
 ├── orders/
 ├── products/
+├── referrals/
+├── sales_reports/
 ├── users/
+├── wallet/
 ├── wishlist/
+├── media/
 ├── static/
+├── templates/
 ├── manage.py
+├── requirements.txt
 └── README.md
+```
 
 ### Main Applications
 
-- **users** — User authentication, registration, profiles, and user management
-- **catalog** — Categories and product catalog data
-- **products** — Product listing, product details, pricing, offers, and product management
-- **cart** — Shopping cart functionality
-- **wishlist** — Wishlist functionality
-- **orders** — Checkout, orders, returns, refunds, and order management
-- **adminpanel** — Administrator-related functionality
-- **config** — Django project configuration
+- **adminpanel** — Administrator authentication and management functionality.
+- **admin_settings** — Administrator profile, security, and settings management.
+- **users** — User registration, authentication, profiles, and user management.
+- **catalog** — Product categories and catalog-related functionality.
+- **products** — Product listing, product details, pricing, offers, and product management.
+- **cart** — Shopping cart functionality.
+- **checkout** — Checkout and order placement.
+- **coupons** — Coupon management and application.
+- **orders** — Order management, returns, refunds, and invoice generation.
+- **wishlist** — Wishlist functionality.
+- **wallet** — Customer wallet and transaction functionality.
+- **referrals** — Referral program and referral management.
+- **chatbot** — Chatbot functionality and related services.
+- **sales_reports** — Sales reports, revenue information, and best-selling category data.
+- **config** — Django project configuration.
 
-> **Note:** The project structure may be expanded with additional Django applications as new features are implemented.
+**Other directories:**
+- **static** — Static assets such as CSS, JavaScript, and images.
+- **templates** — Shared HTML templates.
+- **media** — Uploaded product images, profile pictures, and review images.
 
 ## Installation
 
@@ -125,11 +152,10 @@ python manage.py migrate
 python manage.py runserver
 ```
 
-The application can then be accessed at:
+The application can then be accessed locally at:
 
 ```text
 http://127.0.0.1:8000/
-
 ```
 
 ## Environment Variables
@@ -157,13 +183,13 @@ Payment gateway credentials, OAuth credentials, and other sensitive values shoul
 
 ## Database Setup
 
-VERDÉ uses **PostgreSQL** as its database.
+VERDÉ uses PostgreSQL as its database.
 
 Make sure PostgreSQL is installed and running before starting the application.
 
-Create a PostgreSQL database and configure the database credentials in the `.env` file.
-
-After configuring the database, run:
+1. Create a PostgreSQL database.
+2. Configure the database credentials in the `.env` file.
+3. Apply the database migrations:
 
 ```bash
 python manage.py migrate
@@ -175,7 +201,7 @@ To create an administrator account for the Django application:
 python manage.py createsuperuser
 ```
 
-## Running the Project
+## Running the Project Locally
 
 Activate the virtual environment:
 
@@ -189,31 +215,29 @@ Start the Django development server:
 python manage.py runserver
 ```
 
-Open the application in a web browser:
+Open the application in your browser:
 
 ```text
 http://127.0.0.1:8000/
 ```
 
-To stop the development server, press:
+To stop the development server, press `Ctrl + C`.
 
-```text
-Ctrl + C
-```
+## Deployment
+
+VERDÉ is deployed on **AWS EC2** and uses:
+
+- **AWS EC2** — Application hosting.
+- **Nginx** — Web server and reverse proxy.
+- **Gunicorn** — WSGI application server.
+- **PostgreSQL** — Database.
+
+The production website is accessible at:
+
+https://aswino.online
 
 ## Project Status
 
-VERDÉ is currently under active development.
+VERDÉ has implemented its core e-commerce functionality, including product browsing, search, filtering, sorting, pagination, product details, wishlist, shopping cart, offers, checkout, payment integration, order management, returns, refunds, wallet functionality, coupons, referral program, chatbot assistance, and administrative management.
 
-Core e-commerce functionality has been implemented, including product browsing, search, filtering, sorting, pagination, product details, wishlist, shopping cart, offers, and administrative product and order management.
-
-Additional features and improvements will continue to be added as development progresses.
-
-## Future Improvements
-
-- Additional e-commerce features
-- Further improvements to the customer experience
-- Performance optimization
-- Additional testing and validation
-- UI and usability improvements
-- Additional reporting and management features
+The application is deployed and accessible online.
